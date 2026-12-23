@@ -1,97 +1,23 @@
-# 🔎 RAG Hallucination Detector
+# 🔍 RAG Hallucination Detector
 
-### Evidence-Based Evaluation for Retrieval-Augmented Generation (RAG) Systems
+An AI-powered application that detects hallucinations in Retrieval-Augmented Generation (RAG) systems by verifying generated answers against retrieved document evidence.
 
-An intelligent RAG evaluation application that retrieves relevant information from uploaded documents, generates evidence-grounded answers using LLMs, and evaluates individual factual claims to identify potential hallucinations.
-
-The application combines **multilingual semantic search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), and LLM-based claim verification** to improve evidence retrieval and answer reliability.
-
----
+The application allows users to upload documents, ask questions, generate evidence-based answers, and evaluate whether individual claims are supported by the source documents.
 
 ## 🚀 Key Features
 
-- **Document Upload:** Upload multiple PDF and TXT documents.
-- **Document Processing:** Extract document text and split it into manageable overlapping chunks.
-- **Semantic Search:** Retrieve contextually relevant passages using multilingual embeddings.
-- **Hybrid Retrieval:** Combine dense semantic retrieval and sparse BM25 keyword retrieval.
-- **Reciprocal Rank Fusion:** Combine retrieval rankings using RRF.
-- **Multi-Provider LLM Integration:** Generate and evaluate answers using supported LLM providers.
-- **Evidence-Grounded Generation:** Instruct the LLM to answer using retrieved document evidence only.
-- **Claim Extraction:** Extract individual factual claims from generated answers.
-- **Claim Verification:** Classify claims as supported, contradicted, or insufficiently supported.
-- **Evaluation Metrics:** Calculate claim support ratio and display evaluation results.
-- **Evidence Traceability:** Display retrieved passages and their evidence IDs.
-- **Interactive Interface:** User-friendly Gradio application.
+- 📄 **Multi-Document Support:** Upload PDF and TXT documents.
+- 🔎 **Hybrid Retrieval:** Combines semantic search and BM25 keyword-based retrieval.
+- 🌍 **Multilingual Embeddings:** Supports multilingual document retrieval using FastEmbed.
+- 🤖 **LLM Integration:** Generate answers using supported LLM providers.
+- 🧠 **Claim Extraction:** Breaks generated answers into individual factual claims.
+- ✅ **Hallucination Detection:** Evaluates claims against retrieved evidence.
+- 📊 **Faithfulness Evaluation:** Calculates the proportion of supported claims.
+- 📚 **Evidence Tracking:** Displays supporting evidence and source references.
+- ⚙️ **Configurable Retrieval:** Adjust chunk size, overlap, and top-k retrieval.
+- 🖥️ **Interactive Interface:** Built with Gradio.
 
----
-
-## 🏗️ System Architecture
-
-```text
-              User
-                |
-                v
-       Upload PDF / TXT Files
-                |
-                v
-        Document Ingestion
-                |
-                v
-          Text Extraction
-                |
-                v
-          Text Chunking
-                |
-                v
-         Hybrid Retrieval
-          /           \
-         v             v
-   Dense Search     BM25 Search
-   (FastEmbed)      (Keyword)
-         \             /
-          v           v
-       Reciprocal Rank Fusion
-                |
-                v
-       Relevant Evidence Chunks
-                |
-                v
-        LLM Answer Generation
-                |
-                v
-          Claim Extraction
-                |
-                v
-         Claim Verification
-                |
-                v
-       Evidence-Based Evaluation
-                |
-                v
-          Gradio Interface
-```
-
----
-
-## 🧰 Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| User Interface | Gradio |
-| Embeddings | FastEmbed |
-| Embedding Model | Multilingual MiniLM L12 |
-| Sparse Retrieval | BM25 |
-| Ranking Fusion | Reciprocal Rank Fusion (RRF) |
-| Numerical Computing | NumPy |
-| Document Processing | PyPDF |
-| LLM Integration | OpenAI-compatible API providers |
-| Testing | Pytest |
-| Model Hosting | Hugging Face |
-
----
-
-## 📁 Project Structure
+## 🏗️ Project Architecture
 
 ```text
 rag-hallucination-detector/
@@ -107,92 +33,145 @@ rag-hallucination-detector/
 │   ├── config.py
 │   ├── ingestion.py
 │   ├── retrieval.py
-│   ├── pipeline.py
 │   ├── providers.py
-│   └── evaluation.py
+│   ├── evaluation.py
+│   └── pipeline.py
 │
 └── tests/
-    ├── __init__.py
     ├── test_retrieval_quality.py
     └── test_retrieval_metrics.py
 ```
 
----
+## 🔄 How It Works
 
-## ⚙️ Installation and Setup
+1. **Document Upload:** Users upload PDF or TXT documents.
+2. **Text Extraction:** Extracts text from uploaded documents.
+3. **Chunking:** Splits document text into smaller overlapping chunks.
+4. **Embedding Generation:** Converts chunks into vector representations using FastEmbed.
+5. **Hybrid Retrieval:** Uses semantic similarity and BM25 keyword search to retrieve relevant evidence.
+6. **Answer Generation:** An LLM generates an answer using the retrieved evidence.
+7. **Claim Extraction:** Extracts individual factual claims from the generated answer.
+8. **Claim Verification:** An evaluation LLM compares claims against the retrieved evidence.
+9. **Hallucination Detection:** Classifies claims as supported, contradicted, or insufficiently evidenced.
+10. **Results:** Displays the evaluation summary, claims, confidence values, and evidence.
 
-### 1. Clone the repository
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python 3.12 |
+| Frontend | Gradio |
+| Document Processing | PyPDF |
+| Embeddings | FastEmbed |
+| Vector Operations | NumPy |
+| Semantic Retrieval | Embedding Similarity |
+| Keyword Retrieval | BM25 |
+| LLM Integration | Configured LLM Providers |
+| Evaluation | Claim Extraction and Evidence Verification |
+| Testing | Pytest |
+| Environment Management | Python-dotenv |
+| Deployment Target | Hugging Face Spaces |
+
+## 📦 Installation
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/rag-hallucination-detector.git
 cd rag-hallucination-detector
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate the environment.
 
-```powershell
+**Windows:**
+
+```bash
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
-Create a `.env` file using `.env.example` as a reference.
+Create a `.env` file in the root directory.
 
-Add the API credentials and provider settings required by your configured LLM providers.
+```env
+# LLM Provider API Keys
+GEMINI_API_KEY=your_gemini_api_key
+OPENAI_API_KEY=your_openai_api_key
+NVIDIA_API_KEY=your_nvidia_api_key
 
-**Important:** Never upload API keys, passwords, or private credentials to GitHub.
+# Embedding Configuration
+EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 
-### 5. Run the application
+# Application Configuration
+MAX_FILE_MB=15
+MAX_TOTAL_CHUNKS=500
+DEFAULT_TOP_K=4
+```
+
+**API Key Resources:**
+
+- Google Gemini: https://aistudio.google.com/app/apikey
+- OpenAI: https://platform.openai.com/api-keys
+- NVIDIA: https://build.nvidia.com/
+
+> Configure only the providers supported and enabled by your `src/providers.py` implementation. Ensure the environment variable names match the names expected by your code.
+
+### 5. Environment Variable Reference
+
+| Variable | Description | Default |
+|---|---|---|
+| `EMBEDDING_MODEL` | Embedding model used for retrieval | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
+| `MAX_FILE_MB` | Maximum individual file size in MB | `15` |
+| `MAX_TOTAL_CHUNKS` | Maximum number of document chunks | `500` |
+| `DEFAULT_TOP_K` | Default number of retrieved chunks | `4` |
+
+### 6. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open the application:
+Open the local Gradio URL displayed in your terminal.
 
-```text
-http://127.0.0.1:7860
-```
+## 🔎 Hybrid Retrieval System
 
----
+The project combines two retrieval techniques:
 
-## 🔍 How It Works
+### 1. Semantic Search
 
-### 1. Document Ingestion
+- Uses FastEmbed to generate document and query embeddings.
+- Calculates cosine similarity between query and document vectors.
+- Helps retrieve contextually relevant information.
 
-Users upload PDF or TXT documents. The ingestion module extracts readable text and divides it into overlapping chunks.
+### 2. BM25 Keyword Search
 
-### 2. Hybrid Retrieval
+- Uses BM25Okapi from the `rank-bm25` library.
+- Finds relevant documents based on keyword matching.
+- Helps retrieve exact terms and technical expressions.
 
-The retrieval engine combines two retrieval approaches:
+### 3. Reciprocal Rank Fusion (RRF)
 
-**Dense Retrieval**
-- Uses multilingual embeddings.
-- Finds semantically related passages.
-- Helps retrieve relevant content even when the question uses different wording.
+Combines the rankings from semantic search and BM25.
 
-**Sparse Retrieval**
-- Uses BM25 keyword matching.
-- Identifies passages containing relevant terms.
-- Helps capture exact terminology and keyword matches.
-
-### 3. Reciprocal Rank Fusion
-
-RRF combines the rankings produced by dense and sparse retrieval.
-
-The fusion score is calculated as:
+The RRF formula is:
 
 \[
 RRF(d)=\sum_{r \in R}\frac{1}{k+rank_r(d)}
@@ -200,135 +179,138 @@ RRF(d)=\sum_{r \in R}\frac{1}{k+rank_r(d)}
 
 Where:
 
-- \(d\) = retrieved document chunk.
-- \(R\) = retrieval rankings.
-- \(k\) = RRF constant.
-- \(rank_r(d)\) = rank of the chunk in a retrieval method.
+- `d` = document chunk.
+- `R` = retrieval methods.
+- `k` = ranking constant.
+- `rank` = position of a chunk in a retrieval result.
 
-### 4. Answer Generation
+This approach combines semantic relevance with keyword matching.
 
-The selected LLM generates an answer using the retrieved evidence.
+## 🧪 Hallucination Evaluation
 
-The system prompt instructs the model to avoid unsupported information and cite supporting evidence IDs.
+The evaluation component verifies individual claims using retrieved evidence.
 
-### 5. Claim-Level Verification
-
-The evaluation module:
-
-1. Extracts factual claims from the generated answer.
-2. Compares each claim against retrieved evidence.
-3. Assigns one of three verdicts.
+### Claim Classification
 
 | Verdict | Meaning |
 |---|---|
-| SUPPORTED | Evidence directly supports the claim. |
-| CONTRADICTED | Evidence directly conflicts with the claim. |
-| INSUFFICIENT_EVIDENCE | Evidence does not establish or refute the claim. |
+| SUPPORTED | Evidence supports the claim. |
+| CONTRADICTED | Evidence conflicts with the claim. |
+| INSUFFICIENT_EVIDENCE | Available evidence cannot verify the claim. |
 
-### 6. Evaluation Results
+### Faithfulness Score
 
-The application calculates the claim support ratio:
+The application calculates faithfulness using:
 
 \[
 Faithfulness=\frac{Supported\ Claims}{Total\ Evaluated\ Claims}
 \]
 
-This is a claim-level support ratio, not a calibrated probability that the entire answer is true.
-
----
+The score represents the proportion of evaluated claims classified as supported. It is not a guarantee that the answer is factually correct.
 
 ## 📊 Retrieval Evaluation
 
-The project includes retrieval tests using manually labelled relevant document chunks.
+The project includes retrieval evaluation tests using:
 
-Implemented evaluation metrics:
+- Precision@K
+- Recall@K
+- Mean Reciprocal Rank (MRR)
 
-| Metric | Purpose |
-|---|---|
-| Precision@K | Measures the proportion of retrieved chunks that are relevant. |
-| Recall@K | Measures how many relevant chunks are retrieved. |
-| Mean Reciprocal Rank | Measures the ranking position of the first relevant result. |
+These metrics help measure whether relevant document chunks appear in the retrieved results.
 
-### Run Retrieval Tests
+Run the retrieval quality tests:
 
 ```bash
-python -m pytest tests/test_retrieval_quality.py -v -s
+pytest tests/test_retrieval_quality.py -v
 ```
+
+Run retrieval metric tests:
 
 ```bash
-python -m pytest tests/test_retrieval_metrics.py -v -s
+pytest tests/test_retrieval_metrics.py -v
 ```
 
-The initial five-question benchmark achieved:
+Run all tests:
 
-| Metric | Result |
-|---|---:|
-| Recall@3 | 100% |
-| Precision@3 | 33.33% |
-| MRR | 1.000 |
+```bash
+pytest -v
+```
 
-These results apply to the small manually labelled test dataset and should not be interpreted as production-level performance.
+## 🔐 Security and Best Practices
 
----
-
-## 🖥️ Application Workflow
-
-1. Launch the Gradio application.
-2. Upload one or more PDF or TXT documents.
-3. Enter a question based on the uploaded documents.
-4. Select an answer-generation LLM provider.
-5. Select an evaluation LLM provider.
-6. Configure retrieval settings if required.
-7. Click **Generate and Evaluate**.
-8. Review the generated answer.
-9. Inspect claim-level verification results.
-10. Examine retrieved evidence and raw evaluator JSON.
-
----
-
-## 🔐 Security and Privacy
-
+- Never expose API keys in source code.
+- Never commit `.env` files to GitHub.
 - Keep API credentials in environment variables.
-- Never commit `.env` files or private API keys.
+- Use Hugging Face Secrets when deploying.
 - Treat uploaded document content as untrusted input.
-- Do not upload confidential documents to publicly accessible application deployments.
-- The application provides evidence-based evaluation, not a guarantee of factual correctness.
+- Restrict document upload size and total chunk count.
+- Avoid placing sensitive documents in public deployments.
 
----
+Add the following to `.gitignore`:
 
-## 🛠️ Future Improvements
+```gitignore
+# Environment
+.env
+.env.*
+!.env.example
 
-Potential development directions:
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Testing
+.pytest_cache/
+
+# Model cache
+fastembed_cache/
+
+# IDE
+.vscode/
+.idea/
+```
+
+## ☁️ Deployment
+
+The application is designed for deployment on Hugging Face Spaces.
+
+General deployment steps:
+
+1. Create a Hugging Face account.
+2. Create a new Space.
+3. Select Gradio as the SDK.
+4. Upload the project files.
+5. Configure the required API keys under Space Settings → Secrets.
+6. Configure the required dependencies.
+7. Launch the application.
+
+**Important:** Do not upload your `.env` file to the Space repository. Configure credentials using Hugging Face Secrets.
+
+## 🔮 Future Improvements
 
 - Cross-encoder reranking.
+- Advanced hallucination detection.
+- More detailed retrieval evaluation.
 - Improved multilingual text processing.
-- Advanced document parsing for tables and images.
-- Retrieval benchmarking on larger datasets.
-- Citation accuracy validation.
-- More robust hallucination detection.
-- Evaluation dashboards and analytics.
-- Production deployment and monitoring.
-
----
+- Support for additional document formats.
+- More LLM provider integrations.
+- Automated evaluation benchmarks.
+- Detailed evaluation reports and visualizations.
 
 ## 🎯 Project Objective
 
-The goal of this project is to build a practical evaluation framework for Retrieval-Augmented Generation systems by combining relevant document retrieval, evidence-grounded generation, and claim-level factuality verification.
+The main objective of this project is to improve the reliability and transparency of RAG-based AI applications by identifying unsupported, contradicted, and unverifiable claims.
 
-It aims to make RAG outputs more transparent, traceable, and easier to evaluate.
-
----
+It provides a practical approach to evaluating whether LLM-generated answers are grounded in retrieved document evidence.
 
 ## 👨‍💻 Author
 
 **Your Name**
 
-GitHub: https://github.com/YOUR_USERNAME
-
-LinkedIn: [Add your LinkedIn profile]
+GitHub: [YOUR_USERNAME](https://github.com/YOUR_USERNAME)
 
 ---
 
-⭐ If you find this project useful, consider starring the repository!
+⭐ If you find this project useful, consider giving it a star!
 
-**Built with Python, RAG, Hybrid Search, and Generative AI.**
+**Built with Python, RAG, Hybrid Retrieval, FastEmbed, BM25, LLMs, and Gradio.**
